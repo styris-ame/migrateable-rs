@@ -1,3 +1,4 @@
+mod derivation;
 mod hash;
 mod locked;
 mod migrateable;
@@ -31,6 +32,28 @@ pub fn derive_hashed_type_def(input: TokenStream) -> TokenStream {
 pub fn derive_locked(input: TokenStream) -> TokenStream {
     let input = parse_macro_input!(input as DeriveInput);
     locked::expand(&input, &crate_path()).unwrap_or_else(syn::Error::into_compile_error).into()
+}
+
+/// Marks code a `Derivation` can name as a part: a `fn`, `const`, `static`, or an `impl` block, which is given a name
+/// like `#[derivation_part(inbox_roles)]`. A method can be marked on its own, except in a trait's impl or a generic one.
+///
+/// Its tokens are hashed as written, without comments, docs or line breaks. Other attributes and braces rustfmt adds
+/// around a closure or match arm do count. Macro calls aren't expanded, so a macro's own code or a file it includes
+/// doesn't.
+#[proc_macro_attribute]
+pub fn derivation_part(args: TokenStream, mut item: TokenStream) -> TokenStream {
+    let part = derivation::expand_part(args.into(), item.clone().into()).unwrap_or_else(syn::Error::into_compile_error);
+    item.extend(TokenStream::from(part));
+    item
+}
+
+/// Implements `Derivation` on a marker struct: `#[derivation(normalize, inbox_roles, reads(ContactValue))]` names its
+/// parts by path, in an order that counts, then the `Migrateable` enums whose new versions change its fingerprint. A
+/// part is named where it's defined, since importing an item leaves its hash behind.
+#[proc_macro_derive(Derivation, attributes(derivation))]
+pub fn derive_derivation(input: TokenStream) -> TokenStream {
+    let input = parse_macro_input!(input as DeriveInput);
+    derivation::expand(&input, &crate_path()).unwrap_or_else(syn::Error::into_compile_error).into()
 }
 
 /// `migrateable` as the caller names it. Inside migrateable itself, and in its integration tests (which

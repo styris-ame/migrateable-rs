@@ -17,10 +17,12 @@ pub type MigrateError = anyhow::Error;
 pub type MigrateResult<T> = anyhow::Result<T>;
 pub use anyhow::anyhow as migrate_error;
 
-pub use migrateable_derive::{HashedTypeDef, Locked, Migrateable};
+pub use derivation::Derivation;
+pub use migrateable_derive::{Derivation, HashedTypeDef, Locked, Migrateable, derivation_part};
 pub use type_hash::HashedTypeDef;
 
 mod codec;
+mod derivation;
 mod type_hash;
 
 /// What generated code uses, so callers don't need these as dependencies of their own
@@ -30,6 +32,7 @@ pub mod __private {
     pub use const_panic;
 
     pub use crate::codec::*;
+    pub use crate::derivation::read_hash;
     pub use crate::type_hash::{Recursive, fold_hashes};
 }
 

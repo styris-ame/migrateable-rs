@@ -3,7 +3,9 @@
 
 use std::borrow::Cow;
 
-use migrateable::{HashedTypeDef, KeyType, Locked, MigrateFrom, MigrateResult, Migrateable, RkyvType, Type};
+use migrateable::{
+    Derivation, HashedTypeDef, KeyType, Locked, MigrateFrom, MigrateResult, Migrateable, RkyvType, Type, derivation_part,
+};
 
 /// A first version
 #[derive(HashedTypeDef, rkyv::Archive, rkyv::Serialize, rkyv::Deserialize)]
@@ -55,8 +57,31 @@ pub struct Unlocked<'a> {
     pub name: Cow<'a, str>,
 }
 
+/// Hashed by a derivation
+#[derivation_part]
+#[must_use]
+pub fn shout(text: &str) -> String {
+    text.to_uppercase()
+}
+
+#[derivation_part(note_text)]
+impl NoteV2 {
+    fn shouted(&self) -> String {
+        shout(&self.text)
+    }
+}
+
+#[derive(Derivation)]
+#[derivation(shout, note_text, reads(Note))]
+struct NoteRowsV1;
+
 #[test]
 fn compiles() {
+    let note = NoteV2 {
+        text: "a".to_owned(),
+    };
+    assert_eq!(note.shouted(), "A");
+    assert_eq!(NoteRowsV1::NAME, "NoteRowsV1");
     assert_eq!(Note::CURRENT_VERSION, 2);
     assert_eq!(NameKey::CURRENT_VERSION, 1);
     assert_ne!(Padded::<1>::TYPE_HASH, Unlocked::TYPE_HASH);
