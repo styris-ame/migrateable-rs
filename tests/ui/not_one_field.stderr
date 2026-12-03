@@ -1,0 +1,5 @@
+error: a version holds exactly one type, like `V1(RkyvType<FooV1>)`
+ --> tests/ui/not_one_field.rs:8:5
+  |
+8 |     V1(RkyvType<UserV1>, RkyvType<UserV1>),
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

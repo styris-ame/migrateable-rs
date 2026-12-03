@@ -1,0 +1,11 @@
+error[E0277]: `User` needs a migration from `UserV1` to `UserV2` (V2)
+  --> tests/ui/missing_migrate_from.rs:17:17
+   |
+17 |     V2(RkyvType<UserV2>),
+   |                 ^^^^^^ no `MigrateFrom<UserV1, User, 2>` for `UserV2`
+   |
+help: the trait `MigrateFrom<UserV1, User, 2>` is not implemented for `UserV2`
+  --> tests/ui/missing_migrate_from.rs:9:1
+   |
+ 9 | struct UserV2 {
+   | ^^^^^^^^^^^^^

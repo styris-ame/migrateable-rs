@@ -1,0 +1,5 @@
+error: Locked can't be derived on a type with type or const parameters, since each use of it hashes differently
+ --> tests/ui/locked_generic.rs:4:16
+  |
+4 | struct Wrapper<T> {
+  |                ^

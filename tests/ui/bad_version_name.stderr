@@ -1,0 +1,5 @@
+error: `Version1` isn't a version: versions are named `V1` to `V255`, and the number is stored
+ --> tests/ui/bad_version_name.rs:8:5
+  |
+8 |     Version1(RkyvType<UserV1>),
+  |     ^^^^^^^^

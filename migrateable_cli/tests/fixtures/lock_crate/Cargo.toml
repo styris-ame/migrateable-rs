@@ -1,0 +1,19 @@
+[package]
+name = "lock_crate"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+# Its own workspace, so it builds apart from migrateable's
+[workspace]
+
+# Named apart from the package, which the tests rename in each copy
+[lib]
+name = "lock_crate"
+
+[[bin]]
+name = "lock_crate"
+path = "src/main.rs"
+
+[dependencies]
+migrateable = { path = "../../../..", default-features = false }

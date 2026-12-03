@@ -1,38 +1,47 @@
 [package]
 name = "migrateable"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 
-[features]
-default = ["hashed", "fjall"]
-hashed = ["dep:hashed-type-def", "migrateable_derive/hashed"]
-fjall = ["dep:fjall", "migrateable_derive/fjall"]
-__lock_discover = ["migrateable_derive/__lock_discover"]
+[workspace]
+members = [".", "migrateable_derive", "migrateable_cli"]
+exclude = ["migrateable_cli/tests/fixtures"]
 
-[[bin]]
-name = "migrateable"
-path = "src/main.rs"
+[features]
+default = ["fjall"]
+fjall = ["dep:fjall"]
+json = ["dep:serde", "dep:serde_json", "migrateable_derive/json"]
+# A type hash for `bytes::Bytes`
+bytes = ["dep:bytes"]
+msgpack = ["dep:zerompk", "migrateable_derive/msgpack"]
+__lock_discover = ["migrateable_derive/__lock_discover"]
 
 [dependencies]
 migrateable_derive = { path = "migrateable_derive" }
 anyhow = "1"
-hashed-type-def = { git = "https://github.com/styris-forks/silx-furtif", features = [
-  "derive",
-  "impl_bytes",
-], optional = true }
-typeid = "1"
+const_panic = "0.2"
+strum = { version = "0.28", features = ["derive"] }
+rkyv = "0.8"
+storekey = "0.11"
 fjall = { version = "3", default-features = false, optional = true }
+bytes = { version = "1", optional = true }
+serde = { version = "1", optional = true }
+serde_json = { version = "1", optional = true }
+zerompk = { git = "https://github.com/styris-forks/zerompk", branch = "main", optional = true }
 
 [dev-dependencies]
 serde = { version = "1", features = ["derive"] }
-bincode = "3"
-serde_json = "1"
-rmp-serde = "1"
 rkyv = { version = "0.8", features = ["bytes-1", "uuid-1", "unaligned"] }
 fjall = { version = "3" }
-fjall_expanded = { git = "https://github.com/styris-ame/fjall-expanded" }
-storekey = "0.11"
+storekey = { version = "0.11", features = ["derive"] }
+zerompk = { git = "https://github.com/styris-forks/zerompk", branch = "main", features = ["derive"] }
+trybuild = "1"
+bytes = "1"
 
 [[test]]
-name = "migration"
-path = "tests/migration.rs"
+name = "kinds"
+required-features = ["json", "msgpack"]
+
+[[test]]
+name = "versions"
+required-features = ["bytes"]

@@ -1,0 +1,7 @@
+error[E0080]: evaluation panicked: `User` changed after it was locked (locked 0x1, now 0xA32552637E5376BE5ADEEA3518FC306E). Stored data was written with the locked layout, so put the old definition back and add a new version with a migration from it. Only if nothing was ever stored or sent with it, relock it: `migrateable lock --relock User`.
+ --> tests/ui/lock_mismatch.rs:4:10
+  |
+4 | #[locked(0x1)]
+  |          ^^^ evaluation of `_` failed here
+  |
+  = note: this error originates in the macro `::migrateable::__private::const_panic::concat_panic` (in Nightly builds, run with -Z macro-backtrace for more info)
