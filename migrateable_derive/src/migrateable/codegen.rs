@@ -33,7 +33,6 @@ pub(super) fn generate(model: &Model, m: &TokenStream) -> TokenStream {
             GenericParam::Lifetime(_) => None,
             GenericParam::Type(param) => Some(
                 TypeParam {
-                    eq_token: None,
                     default: None,
                     ..param.clone()
                 }
@@ -41,7 +40,6 @@ pub(super) fn generate(model: &Model, m: &TokenStream) -> TokenStream {
             ),
             GenericParam::Const(param) => Some(
                 ConstParam {
-                    eq_token: None,
                     default: None,
                     ..param.clone()
                 }
