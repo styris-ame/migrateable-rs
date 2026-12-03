@@ -101,12 +101,6 @@ fn read_lock(input: &DeriveInput) -> Result<Option<Lock>> {
     let help = "`#[locked]` takes the hash `migrateable lock` wrote, like `#[locked(0x…)]`";
     let literal: LitInt = attr.parse_args().map_err(|e| Error::new(e.span(), help))?;
     let hash: u128 = literal.base10_parse().map_err(|_| Error::new_spanned(&literal, help))?;
-    if hash == 0 {
-        return Err(Error::new_spanned(
-            &literal,
-            "`#[locked(0x0)]` no longer skips the check. Leave the attribute out to keep the type unlocked",
-        ));
-    }
     Ok(Some(Lock {
         hash,
         literal,

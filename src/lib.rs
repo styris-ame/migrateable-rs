@@ -76,7 +76,7 @@ impl ByteCodec for fjall::Slice {
     }
 }
 
-/// The discriminants are stored in fjall-expanded's schema map, so they never change. 4 was `Bincode`.
+/// The discriminants are stored in fjall-expanded's schema map, so they never change
 #[repr(u8)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq, strum::FromRepr)]
 pub enum MigrateDataKind {
@@ -84,7 +84,7 @@ pub enum MigrateDataKind {
     Key = 1,
     Rkyv = 2,
     Json = 3,
-    Msgpack = 5,
+    Msgpack = 4,
 }
 
 /// One version of a [`Migrateable`] enum
